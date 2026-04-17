@@ -54,7 +54,7 @@ The goal of the project was to build something that is:
 
 This is the main look and feel of the app.
 
-![Interface](./interface.png)
+![](./Todo%20pics/Interface.png)
 
 The interface was designed to feel modern and minimal:
 - dark background
