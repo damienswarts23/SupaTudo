@@ -164,3 +164,11 @@ To run this project locally:
 ```bash
 npm install
 npm run dev
+```
+---
+
+## 👨‍💻 Author
+
+**Damien Swarts**  
+Diploma in ICT – Applications Development  
+CPUT
