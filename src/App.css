@@ -1,247 +1,230 @@
-* {
-  margin: 0;
+/* Additions use the approved prototype's native dialogs and existing controls. */
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #666;
+}
+.legal-links a { color: inherit; text-underline-offset: 3px; }
+.legal-links a:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+.auth-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 30px 17px;
+  background: var(--bg);
+}
+.auth-card {
+  background: var(--paper);
+  width: min(450px, 100%);
+  padding: 29px;
+  border-radius: 16px;
+}
+.auth-card .wordmark {
+  margin: 0 0 32px;
+}
+.auth-card h1 {
+  font-size: 30px;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+}
+.auth-intro,
+.auth-foot {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.auth-foot {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 25px;
+}
+.account-form {
+  display: grid;
+  gap: 19px;
+  margin-top: 25px;
+}
+.account-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: #666;
+}
+.account-form input {
+  border: 1px solid #dededc;
+  border-radius: 7px;
+  background: #f8f8f7;
+  padding: 11px;
+  width: 100%;
+  color: #222;
+}
+.google-signin {
+  width: 100%;
+  margin-top: 12px;
+}
+.text-button {
+  display: block;
   padding: 0;
-  box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+  margin-top: 18px;
+  font-size: 12px;
+  text-decoration: underline;
+  color: #666;
 }
-
-html,
-body,
-#root {
-  min-height: 100%;
+.error {
+  color: #912b2b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.error-banner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #d4bebe;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.list-heading .icon-btn {
+  height: 27px;
+  width: 27px;
+  margin-top: -10px;
+}
+.list-heading svg {
+  width: 15px;
+  height: 15px;
+}
+.side-bottom .account-trigger {
+  border-top: 1px solid #dcdcd9;
+  border-radius: 0;
+  margin: 14px 8px 0;
+  padding: 17px 0 0;
+  width: calc(100% - 16px);
+  font-size: 11px;
+  line-height: 1.5;
+  color: #777;
+  align-items: center;
+}
+.side-bottom .account-trigger:hover {
+  background: none;
+}
+.nav button span:not(.count) {
+  overflow-wrap: anywhere;
+}
+.nav .count {
+  flex: none;
+}
+.history {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.history summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.history-entry {
+  display: block;
+  text-align: left;
   width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
-
-body {
-  overflow-x: hidden;
-  background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
-  color: white;
+.review-line small {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 4px;
 }
-
-.app-shell {
-  min-height: 100vh;
-  width: 100%;
-  position: relative;
+.list-actions {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
 }
-
-.cursor-glow {
-  position: fixed;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(0, 255, 255, 0.18), transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  z-index: 999;
+.list-actions button {
+  text-decoration: underline;
 }
-
-#particles {
+.preference-group {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 12px;
+  margin: 20px 0 0;
+}
+.preference-group legend {
+  font-size: 12px;
+  color: #666;
+}
+.modal .checkbox-label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.modal .checkbox-label input {
+  width: auto;
+}
+.danger {
+  background: #912b2b;
+}
+.reschedule {
+  margin-bottom: 13px;
+}
+.modal {
+  max-height: calc(100svh - 30px);
+  overflow: auto;
+}
+.sidebar-backdrop {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  z-index: 9;
+  background: #0004;
 }
-
-.todo-wrapper {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
+.toast {
+  max-width: calc(100% - 30px);
 }
-
-.todo-card {
-  width: min(900px, 100%);
-  padding: 40px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 255, 255, 0.18);
-  box-shadow: 0 0 30px rgba(0, 247, 255, 0.12);
+.toast span {
+  overflow-wrap: anywhere;
 }
-
-.todo-card h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.1;
-  margin-bottom: 10px;
-  text-align: center;
-  background: linear-gradient(90deg, #00f7ff, #00ff88);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+html[data-reduce-motion="true"] * {
+  transition: none !important;
+  animation: none !important;
 }
-
-.subtitle {
-  text-align: center;
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 30px;
+.task-add input:focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 0;
 }
-
-.input-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 14px;
-  margin-bottom: 28px;
-  width: 100%;
+.sidebar {
+  overflow-y: auto;
 }
-
-.input-row input {
-  width: 100%;
+.crumb {
   min-width: 0;
-  padding: 16px 18px;
-  font-size: 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
-  outline: none;
 }
-
-.input-row input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.input-row input:focus {
-  border-color: #00f7ff;
-  box-shadow: 0 0 14px rgba(0, 247, 255, 0.22);
-}
-
-.add-btn {
-  padding: 16px 24px;
-  min-width: 120px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(45deg, #00f7ff, #00ff88);
-  color: #06242c;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.25s ease;
+.crumb > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.add-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px rgba(0, 247, 255, 0.35);
-}
-
-.todo-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 100%;
-}
-
-.todo-item {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(0, 255, 255, 0.14);
-}
-
-.todo-item span {
-  flex: 1;
-  min-width: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  word-break: break-word;
-}
-
-.todo-item.completed span {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-
-.todo-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.top-actions {
   flex-shrink: 0;
 }
-
-.complete-btn,
-.delete-btn {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s ease;
+.greeting h1 {
+  overflow-wrap: anywhere;
 }
-
-.complete-btn {
-  background: rgba(0, 255, 136, 0.14);
-  color: #7effc1;
-  border: 1px solid rgba(0, 255, 136, 0.28);
-}
-
-.complete-btn:hover {
-  box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
-}
-
-.delete-btn {
-  background: rgba(255, 0, 85, 0.12);
-  color: #ff8bb1;
-  border: 1px solid rgba(255, 0, 85, 0.28);
-}
-
-.delete-btn:hover {
-  box-shadow: 0 0 14px rgba(255, 0, 85, 0.22);
-}
-
-.empty-state {
-  width: 100%;
-  text-align: center;
-  padding: 22px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 1rem;
-}
-
-@media (max-width: 768px) {
-  .todo-wrapper {
-    padding: 24px 14px;
-    align-items: flex-start;
-  }
-
-  .todo-card {
-    padding: 24px 18px;
-    border-radius: 20px;
-  }
-
-  .input-row {
-    grid-template-columns: 1fr;
-  }
-
-  .add-btn {
-    width: 100%;
-  }
-
-  .todo-item {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .todo-actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .complete-btn,
-  .delete-btn {
-    width: 100%;
-  }
+.task-meta {
+  max-width: 12ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

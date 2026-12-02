@@ -1,0 +1,134 @@
+{
+  "reviewed": "2026-12-02",
+  "licence": "https://www.pexels.com/license/",
+  "originals": [
+    {
+      "name": "notebook",
+      "photographer": "Yusuf Çelik",
+      "source": "https://www.pexels.com/photo/opened-notebook-with-blank-pages-18677608/",
+      "url": "https://images.pexels.com/photos/18677608/pexels-photo-18677608.jpeg",
+      "sha256": "cc1b23e456f2f034cb3a1238c1ebb6147bb714e1bce3e10483fa08e1f146aaec"
+    },
+    {
+      "name": "window",
+      "photographer": "Karolis Samuolis",
+      "source": "https://www.pexels.com/photo/desk-by-window-12020986/",
+      "url": "https://images.pexels.com/photos/12020986/pexels-photo-12020986.jpeg",
+      "sha256": "17ff9e9c95a5bd9c3f675b12eccc27fe46ccc37b0b1f71bfe492b4f134e0ee5b"
+    }
+  ],
+  "files": [
+    {
+      "file": "public/images/notebook-1280.webp",
+      "bytes": 72026,
+      "width": 1280,
+      "height": 960,
+      "sha256": "91dc089918c125739fc80f203c211474df1f903fb2c1ec2f599d7d9b8cfe6eb1"
+    },
+    {
+      "file": "public/images/notebook-1920.webp",
+      "bytes": 346368,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "009c71ce4d4db18f8ec04d27460e63f7e53f7bd506e9127359411af1e19bdf01"
+    },
+    {
+      "file": "public/images/notebook-640.webp",
+      "bytes": 10694,
+      "width": 640,
+      "height": 480,
+      "sha256": "948f70ce3567092c8d7e6353aa56928b465108f6e2c6daf47d03558939aa5649"
+    },
+    {
+      "file": "public/images/product-focus.webp",
+      "bytes": 5812,
+      "width": 450,
+      "height": 492,
+      "sha256": "6a2cb8f4344e9a102b2b092668ca2733df9e247886be6dea742ca04723feb755"
+    },
+    {
+      "file": "public/images/product-plan-mobile.webp",
+      "bytes": 14692,
+      "width": 390,
+      "height": 1000,
+      "sha256": "e60f90533e4571dcc269ac5895a027a3bd38b09df0824c338764824d686b83c4"
+    },
+    {
+      "file": "public/images/product-plan.webp",
+      "bytes": 23072,
+      "width": 1200,
+      "height": 980,
+      "sha256": "a32a4d5b073a702d15a16d3e4b7166d5cf3f9f1d30213d144cc3ed2d582c4b6d"
+    },
+    {
+      "file": "public/images/product-reflect.webp",
+      "bytes": 6912,
+      "width": 450,
+      "height": 530,
+      "sha256": "56a1c3579d0e3b6bfb13a8110dadfa5eb208beead8465410a2c77caf9179567f"
+    },
+    {
+      "file": "public/images/window-480.webp",
+      "bytes": 13710,
+      "width": 480,
+      "height": 853,
+      "sha256": "67e5e034390d5216faabb6654bf888f21b60eb7e164d0e9891280ff694179c2c"
+    },
+    {
+      "file": "public/images/window-960.webp",
+      "bytes": 40934,
+      "width": 960,
+      "height": 1707,
+      "sha256": "ef219001c809c350f4d2729e0c16e3885e9a003538f9c546d248e3b1d10b21f8"
+    },
+    {
+      "file": "public/brand/application-icon.svg",
+      "bytes": 312,
+      "width": 64,
+      "height": 64,
+      "sha256": "479b03d9f0e46571e5438059a5a65e421f2f2156d6d9ac1141106c6fa7d63aae"
+    },
+    {
+      "file": "public/brand/icon-180.png",
+      "bytes": 2595,
+      "width": 180,
+      "height": 180,
+      "sha256": "e3124cee5c0f28c74a5774dfba0d072bd067acc79e5c41dde58de1b5c9eeacda"
+    },
+    {
+      "file": "public/brand/icon-192.png",
+      "bytes": 2815,
+      "width": 192,
+      "height": 192,
+      "sha256": "00b53537b611442d3f66b879c7b7e890faa2b88f3ec6ceaf9df8dd86b5e5d43b"
+    },
+    {
+      "file": "public/brand/icon-32.png",
+      "bytes": 385,
+      "width": 32,
+      "height": 32,
+      "sha256": "ad365251510518da5513b22819b8b27f4341d9955ce2e22b3a323e22ce49b9d2"
+    },
+    {
+      "file": "public/brand/icon-512.png",
+      "bytes": 11551,
+      "width": 512,
+      "height": 512,
+      "sha256": "70d0c89dc9223dc40fca135237db3db1f69ebf60154799bed9e8b7b943ca2232"
+    },
+    {
+      "file": "public/brand/social.jpg",
+      "bytes": 31547,
+      "width": 1200,
+      "height": 630,
+      "sha256": "80d0603f3ee84589e20484e2048a085f5da54a62ec3cb65ca15912f32bbb67e2"
+    },
+    {
+      "file": "public/brand/symbol.svg",
+      "bytes": 216,
+      "width": 24,
+      "height": 24,
+      "sha256": "b64906a887d2285917c53a4197960e28cbc23ba26480f7a5fa62980af9692689"
+    }
+  ]
+}

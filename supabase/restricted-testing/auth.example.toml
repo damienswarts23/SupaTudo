@@ -1,0 +1,15 @@
+# INACTIVE FRAGMENT. Not applied to any project.
+# Review the exact intended target first; do not replace existing provider secrets.
+# Global signup closure also prevents creating new users through social sign-in.
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+[auth.email]
+enabled = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+
+# Existing per-user RLS policies and deletion JWT verification remain unchanged.
+# Exact hosted callback URLs / function origins require the eventual protected URL.

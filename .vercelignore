@@ -1,0 +1,18 @@
+# Never upload private local state, credentials, test data or legacy artwork.
+.env*
+**/.env*
+.reference/
+.git/
+.codex/
+.agents/
+.aws/
+.vercel/
+node_modules/
+dist/
+dist-ssr/
+supabase/
+tests/
+docs/
+scripts/staging-*.mjs
+*.zip
+*.log

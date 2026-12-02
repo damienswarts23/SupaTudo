@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.reference/
+.vercel/
+.env
+.env.*
+!.env.example

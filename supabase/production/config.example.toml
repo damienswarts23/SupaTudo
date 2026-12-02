@@ -1,0 +1,49 @@
+# PREPARATION ONLY: never replace the active staging configuration automatically.
+# Review values in the production dashboard; this file does not provision a project.
+project_id = "SupaTudo-Production"
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+max_rows = 1000
+[db]
+major_version = 17
+[auth]
+enabled = true
+site_url = "env(SUPATUDO_PRODUCTION_ORIGIN)"
+additional_redirect_urls = ["env(SUPATUDO_VERIFY_REDIRECT_URL)", "env(SUPATUDO_RESET_REDIRECT_URL)", "env(SUPATUDO_OAUTH_REDIRECT_URL)"]
+jwt_expiry = 3600
+# Closed until legal release approval. Existing approved users can still sign in.
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 12
+[auth.rate_limit]
+email_sent = 30
+[auth.email]
+# Email login/recovery stays enabled; the global auth switch blocks new users.
+enabled = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+max_frequency = "1m"
+otp_expiry = 3600
+[auth.email.smtp]
+enabled = true
+host = "smtp.gmail.com"
+port = 587
+user = "supatudo.app@gmail.com"
+pass = "env(SUPATUDO_PRODUCTION_SMTP_APP_PASSWORD)"
+admin_email = "supatudo.app@gmail.com"
+sender_name = "SupaTudo"
+[auth.email.template.confirmation]
+subject = "Verify your SupaTudo email"
+content_path = "./supabase/templates/confirmation.html"
+[auth.email.template.recovery]
+subject = "Reset your SupaTudo password"
+content_path = "./supabase/templates/recovery.html"
+[auth.external.google]
+enabled = true
+client_id = "env(SUPATUDO_PRODUCTION_GOOGLE_CLIENT_ID)"
+secret = "env(SUPATUDO_PRODUCTION_GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+[functions.delete-account]
+verify_jwt = true

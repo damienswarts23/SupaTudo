@@ -1,0 +1,16 @@
+Photography used on the SupaTudo landing page
+
+Opened Notebook with Blank Pages  Yusuf Çelik
+https://www.pexels.com/photo/opened-notebook-with-blank-pages-18677608/
+
+Desk by Window  Karolis Samuolis
+https://www.pexels.com/photo/desk-by-window-12020986/
+
+Both photographs are used under the Pexels Licence, reviewed 2 December 2026:
+https://www.pexels.com/license/
+
+Pexels permits free website use and modification. Photographer credit does not imply endorsement. These assets are not offered as a stock-photo collection, sold as standalone copies, or used as a trademark. They remain subject to the Pexels Licence, not the software's MIT/0BSD notices.
+
+Processing: resizing and WebP encoding only, with browser layout crops. No AI-generated imagery, generative editing or retouching.
+
+Product screenshots are captures of the actual SupaTudo interface with fictional local test data. No real users' records or credentials appear.

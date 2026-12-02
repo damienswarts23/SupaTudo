@@ -1,0 +1,16 @@
+/* Legal documents share the approved palette and system typography. */
+.legal-document {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 30px 17px 54px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.legal-document .wordmark { margin: 0 0 32px; }
+.legal-document h1 { font-size: 30px; letter-spacing: -.8px; line-height: 1.2; }
+.legal-document h2 { font-size: 19px; margin-top: 30px; line-height: 1.4; }
+.legal-document p, .legal-document li { font-size: 14px; }
+.legal-document a { color: inherit; text-underline-offset: 3px; }
+.legal-document a:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+.legal-document .document-meta { color: #666; font-size: 12px; }
+.legal-document nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; }

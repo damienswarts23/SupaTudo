@@ -1,0 +1,26 @@
+# Prepared only. Do not replace the active staging config with this fragment.
+# Merge into the separately reviewed production config after selecting SMTP.
+# Resolve these values privately; never use VITE_ variables for SMTP secrets.
+[auth.email]
+enabled = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+
+[auth.email.smtp]
+enabled = true
+host = "env(SUPATUDO_SMTP_HOST)"
+port = 587
+user = "env(SUPATUDO_SMTP_USERNAME)"
+pass = "env(SUPATUDO_SMTP_PASSWORD)"
+admin_email = "env(SUPATUDO_SMTP_FROM_EMAIL)"
+sender_name = "SupaTudo"
+
+# Enable branded templates only after SMTP is configured and delivery tested.
+[auth.email.template.confirmation]
+subject = "Verify your SupaTudo email"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your SupaTudo password"
+content_path = "./supabase/templates/recovery.html"

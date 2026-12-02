@@ -1,0 +1,4 @@
+src/index.css
+src/components/Icon.jsx
+tests/fixtures/
+.reference/

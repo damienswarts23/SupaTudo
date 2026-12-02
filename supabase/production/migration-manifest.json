@@ -1,0 +1,6 @@
+{
+  "202612020000_legacy_base.sql": "2b794986e3f9c6befacf5fcb10f5b9b5e974c9d231b2a2067ed0017dd47dc510",
+  "202612020001_private_planner.sql": "3806037d4fde5adc6dabfab1f261208ed68719663f9756cdac3430d85600a6fa",
+  "202612020002_workspace.sql": "0ceb66506abd7ac2b39ff019ff1cc43bcf5cc14f9ad4f3cf09b20a3e97091857",
+  "202612020003_task_request_identity.sql": "2bff255861b3e96b3eb95d37ab7add39496417db8ee8589d63b5f5fc89ed69cf"
+}

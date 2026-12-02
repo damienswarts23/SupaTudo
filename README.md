@@ -1,174 +1,104 @@
-# ⚡ My To-Do List
+<img src="public/brand/symbol.svg" width="44" alt="SupaTudo double-chevron symbol" />
 
-> **Stay focused. Get things done.**
+# SupaTudo
 
-A sleek and modern **To-Do List app** built using **React** and **Supabase**.  
-This project was made to keep task management simple, clean, and smooth while still looking cool.
+A free, independent productivity application by Damien Swarts. Plan your day, make time for focused work and reflect on what mattered.
 
-With this app, users can:
+**[Hosted website — restricted testing](https://supatudo-testing.vercel.app)** · [Repository](https://github.com/damienswarts23/SupaTudo)
 
-- ➕ **Create** new tasks
-- 📖 **Read** saved tasks
-- ✏️ **Update** existing tasks
-- 🗑️ **Delete** tasks
+The hosted site requires the owner's Vercel authentication and an existing SupaTudo account. Public registration is closed. This is a protected staging deployment, not an unrestricted production release; [legal release requirements](docs/legal-review.md) remain outstanding.
 
-All tasks are stored in **Supabase**, which means the app is not just a front-end design — it actually works with a real backend database.
+![SupaTudo landing page](docs/images/landing.webp)
 
----
+## The application
 
-## 🌌 Overview
+- Create, edit, schedule, complete and restore tasks, with private lists, search and history.
+- Run 25-minute focus sessions with pause, resume and persistence across refreshes.
+- Save daily reflections and revisit previous entries.
+- Sign in with verified email/password or Google, recover a password, export data and delete an account securely.
+- Use a responsive workspace with keyboard-friendly native dialogs and reduced-motion preferences.
 
-This project is a full **CRUD To-Do List application** with a dark futuristic vibe.  
-It has a clean interface, glowing accents, and a simple workflow that helps users stay productive without distractions.
+Screenshots show the actual application with fictional example data.
 
-The goal of the project was to build something that is:
+![Daily workspace](public/images/product-plan.webp)
 
-- **Functional**
-- **Modern**
-- **Easy to use**
-- **Connected to a real database**
+| Focus session | Daily review |
+| --- | --- |
+| ![Focus session](public/images/product-focus.webp) | ![Daily review](public/images/product-reflect.webp) |
 
----
+## Stack
 
-## 🛠️ Tech Stack
+React 19, Vite 8 and the Supabase JavaScript SDK. Supabase provides PostgreSQL, authentication and the account-deletion Edge Function. Static hosting uses Vercel Hobby. Tests use Vitest, Testing Library and an isolated PostgreSQL-compatible PGlite database. No additional application framework or paid service is required.
 
-- **React** – Frontend
-- **Supabase** – Backend and database
-- **CSS** – Custom styling
-- **JavaScript** – App logic
+## Run locally
 
----
+Use Node.js 24 and npm.
 
-## ✨ Features
-
-- Add tasks instantly
-- View all saved tasks
-- Edit tasks when needed
-- Delete tasks you no longer need
-- Store data using Supabase
-- Clean dark-mode interface with a neon glow vibe
-
----
-
-## 🖥️ Interface
-
-This is the main look and feel of the app.
-
-![](./Todo%20pics/Interface.png)
-
-The interface was designed to feel modern and minimal:
-- dark background
-- glowing teal accents
-- soft card layout
-- simple task input section
-
----
-
-## ➕ Create Task
-
-Users can add a new task by typing into the input field and clicking the **Add** button.
-
-| UI | Database |
-|----|----------|
-| ![](./Todo%20pics/create.png) | ![](./Todo%20pics/createDB.png) |
-
-### What happens:
-- The user enters a task
-- The task is sent to Supabase
-- The new task is saved in the database
-- The task appears in the list
-
----
-
-## 📖 Read Tasks
-
-The app fetches tasks from Supabase and displays them on the screen.
-
-| UI | Database |
-|----|----------|
-| ![](./Todo%20pics/read.png) | ![](./Todo%20pics/readDB.png) |
-
-### What happens:
-- The app loads existing tasks from the database
-- Users can see all tasks clearly in the interface
-- This makes it easy to keep track of what still needs to be done
-
----
-
-## ✏️ Update Task
-
-Tasks can be edited whenever needed.
-
-| UI | Database |
-|----|----------|
-| ![](./Todo%20pics/update.png) | ![](./Todo%20pics/updateDB.png) |
-
-### What happens:
-- The user selects a task to edit
-- The task text is updated
-- The changes are saved back to Supabase
-- The updated version is shown in the list
-
----
-
-## 🗑️ Delete Task
-
-Tasks can also be removed once they are completed or no longer needed.
-
-| UI | Database |
-|----|----------|
-| ![](./Todo%20pics/delete.png) | ![](./Todo%20pics/deleteDB.png) |
-
-### What happens:
-- The user clicks the delete option
-- The task is removed from Supabase
-- The task disappears from the list
-
----
-
-## 🔥 CRUD Breakdown
-
-### **Create**
-Adds a brand new task to the database.
-
-### **Read**
-Displays all tasks stored in the database.
-
-### **Update**
-Allows users to change an existing task.
-
-### **Delete**
-Removes tasks from the database permanently.
-
----
-
-## 🚀 Why I Built This
-
-I built this project to practice working with:
-
-- React components
-- State management
-- Supabase integration
-- Database operations
-- CRUD functionality
-- UI design with a strong visual vibe
-
-This project helped me understand how a front end connects to a backend service and how data flows through a real application.
-
----
-
-## 📂 Project Setup
-
-To run this project locally:
-
-```bash
-npm install
-npm run dev
+```sh
+git clone https://github.com/damienswarts23/SupaTudo.git
+cd SupaTudo
+npm ci
+cp .env.example .env.local
 ```
----
 
-## 👨‍💻 Author
+On Windows, use `Copy-Item .env.example .env.local`. Set your development project's public connection settings:
 
-**Damien Swarts**  
-Diploma in ICT – Applications Development  
-CPUT
+```dotenv
+VITE_SUPABASE_ENVIRONMENT=staging
+VITE_SUPABASE_URL=https://YOUR_DEVELOPMENT_PROJECT_REF.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLIC_PUBLISHABLE_KEY
+```
+
+```sh
+npm run dev -- --host 127.0.0.1
+```
+
+Open `http://127.0.0.1:5173/`. Signed-out visitors see the landing page; `/?auth=signin` opens sign-in. Restart Vite after changing environment variables. A new checkout does not include credentials or test accounts.
+
+Only public Supabase connection settings belong in browser variables. Never put service-role keys, SMTP passwords, OAuth secrets or CLI tokens in a `VITE_` variable. Local environment files and CLI state are ignored by Git and excluded from deployment uploads.
+
+## Database and authentication
+
+Follow [Supabase setup](docs/staging-setup.md) for the four ordered migrations, verified email/password and Google authentication, exact callback URLs and the deletion function. Migrations are additive: they preserve existing legacy rows without assigning their ownership. Review and back up an existing database before applying them; never reset it or import staging records into production.
+
+The current hosted project uses only SupaTudo-Staging, with new registrations disabled, verification required and RLS enabled. Gmail SMTP supplies low-volume transactional mail. Provider secrets stay in Supabase. Production templates and the empty-target verification query are in `supabase/production/`; these do not create or configure a hosted project automatically.
+
+## Checks and deployment
+
+```sh
+npm test
+npm run lint
+npm audit
+npm run build
+```
+
+Vercel installs with `npm ci`, runs `npm run build:vercel` and serves `dist`. The deployment guard accepts only an explicitly restricted Preview against the approved staging backend, or a separately configured production backend. A production build against staging fails deliberately. Ordinary `npm run build` is a local check, not public-release authorization.
+
+See [deployment instructions](docs/deployment.md) for CLI deployment, the protected stable URL, exact redirects and the approved `preview` branch workflow. Production-branch automatic deployments are disabled; the ignored-build policy also blocks unapproved branches and production environments. GitHub connection status and any remaining account-level setup are recorded in the [release report](docs/verification.md).
+
+## Security and privacy
+
+Every private table uses row-level security and authenticated ownership checks. Foreign keys prevent cross-account list/task references; server-side focus controls validate timer actions. Account deletion requires a verified session, recent authentication, an allowed origin and explicit confirmation; privileged access stays in the Edge Function.
+
+Authentication callbacks exchange codes once, remove sensitive URL parameters and retain recovery/error states. Optional local drafts are scoped to a user. Supabase stores saved records; there are no embedded demo accounts or bundled database records. The service does not claim end-to-end encryption. [Security audit](docs/security-audit.md) · [Privacy policy](privacy/index.html) · [Terms](terms/index.html).
+
+## Source structure
+
+```text
+src/                  React application, components, hooks and data layer
+public/               Optimized imagery, brand assets and licence texts
+privacy/ terms/       Static legal pages
+licenses/             Public third-party notices page
+supabase/             Ordered migrations, deletion function and setup templates
+tests/                Interaction, authentication, database and security tests
+scripts/              Build guards and explicit staging verification tools
+docs/                 Setup, release evidence, legal gates and asset provenance
+```
+
+## Licensing and credits
+
+SupaTudo's name, identity and application are independently developed. This repository does not grant an open-source licence to SupaTudo's own code or branding. Third-party packages retain their MIT/0BSD and other applicable upstream licences; full notices remain in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `public/licenses/`.
+
+Photography by [Yusuf Çelik](https://www.pexels.com/photo/opened-notebook-with-blank-pages-18677608/) and [Karolis Samuolis](https://www.pexels.com/photo/desk-by-window-12020986/), used under the [Pexels Licence](https://www.pexels.com/license/). Images are locally optimized photographs, not AI-generated artwork. [Asset sources, processing and hashes](docs/landing-assets.md).
+
+Privacy and support: [supatudo.app@gmail.com](mailto:supatudo.app@gmail.com).
