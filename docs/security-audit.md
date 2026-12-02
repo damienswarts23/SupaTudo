@@ -24,6 +24,6 @@ Vite exposes only VITE_SUPABASE_ settings. Strict guards reject secret/legacy ke
 
 ## Limitations and remaining administrator review
 
-A clean scan is not proof that no secret ever existed in unreachable/deleted Git objects, external screenshots, mail, prior downloads or remote artifacts unavailable to this session. No privileged secret was found requiring issuer rotation. Review GitHub account MFA, collaborators/apps, push protection and security alerts in the owner's account; connector/CLI access does not certify every account-level setting. GitHub-to-Vercel connection may require the owner's existing GitHub app authorization; do not create/store a deployment token to bypass it.
+A clean scan is not proof that no secret ever existed in unreachable/deleted Git objects, external screenshots, mail, prior downloads or remote artifacts unavailable to this session. No privileged secret was found requiring issuer rotation. Review GitHub account MFA, collaborators/apps, push protection and security alerts in the owner's account; connector/CLI access does not certify every account-level setting. The owner authorized the existing Vercel GitHub app for this repository; the exact project/repository connection was independently verified. No deployment token was added to GitHub or source.
 
 Only protected staging is being updated. No claim of POPIA/public-production compliance is made; legal-review.md remains the release gate. Final hosted outcomes are recorded in verification.md.

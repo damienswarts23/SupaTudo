@@ -22,7 +22,7 @@ In SupaTudo-Staging, allow the exact stable HTTPS origin callbacks /?auth=verify
 
 ## GitHub integration
 
-The existing repository is https://github.com/damienswarts23/SupaTudo. Connect only that repository to supatudo-testing using the owner's existing GitHub installation. If that installation is unavailable, personal authorization is required; do not create a token in the repository.
+The existing repository is https://github.com/damienswarts23/SupaTudo. Connect only that repository to supatudo-testing using the owner's existing GitHub installation. The owner has connected the existing installation for this repository, independently verified through project metadata. No deployment token is stored in the repository.
 
 main is the source/review branch and does not deploy automatically. Only an explicitly approved update to the preview branch may trigger a protected Preview build. vercel.json blocks main and the ignored-build command skips every branch/environment except preview + Preview + the restricted flag. Branch updates still require the owner's approval; do not use GitHub integration to bypass release restrictions. The production environment has no Supabase credentials.
 

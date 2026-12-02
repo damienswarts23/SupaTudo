@@ -24,7 +24,7 @@ GitHub Actions Checks passed on the application commit: https://github.com/damie
 
 Browser verification rendered the actual deployed responses fetched through the owner-authenticated Vercel CLI in isolated Chromium at 1440/768/390/320 pixels. This transport avoids copying protection bypass credentials into the browser; anonymous edge requests were tested separately. Images, no overflow/errors, sign-in navigation, direct refresh and legal pages passed. Live staging email sign-in, workspace session persistence after refresh, Focus/Review dialogs and logout passed without saving tasks/reflections or deleting data. Full personal Google completion on the new stable alias was not repeated; the previous protected origin was confirmed by the owner, and exact new callbacks are configured.
 
-GitHub integration connection was attempted using the existing authenticated Vercel session; Vercel refused repository access. Safe automatic-deployment policy is prepared: only the approved preview branch may build, main/production and other branches are skipped. The owner may need to grant the existing Vercel GitHub app access to this one repository. CLI deployment remains available without that app permission.
+The owner connected the existing Vercel GitHub app to damienswarts23/SupaTudo. Authenticated project metadata verifies that exact repository, Production Branch main, Node 24, Git fork protection and All Deployments authentication. Only an approved preview branch update may build automatically; main/production and other branches remain blocked. The final documentation update is used to exercise that workflow without changing the application.
 
 ## Genuine public-release blockers
 
