@@ -12,9 +12,10 @@ it("requires every release acknowledgement, the exact project/origin and main pr
   for (const key of Object.keys(approved))
     expect(() => validatePublicRelease({ ...approved, [key]: "unapproved" })).toThrow();
 });
-it("never accepts disabling verification or either working provider", () => {
+it("requires verified email authentication without making optional Google a launch gate", () => {
   const settings = { mailer_autoconfirm: false, external: { email: true, google: true } };
   expect(() => validatePublicAuth(settings)).not.toThrow();
-  for (const patch of [{ mailer_autoconfirm: true }, { external: { email: false, google: true } }, { external: { email: true, google: false } }])
+  expect(() => validatePublicAuth({ ...settings, external: { email: true, google: false } })).not.toThrow();
+  for (const patch of [{ mailer_autoconfirm: true }, { external: { email: false, google: true } }])
     expect(() => validatePublicAuth({ ...settings, ...patch })).toThrow();
 });

@@ -1,4 +1,6 @@
-# Retention and erasure procedure - proposed operating policy
+Owner adoption: authorized 2 December 2026. Procedures are operator-maintained; no automatic purge, notification or backup service is claimed.
+
+# Retention and erasure procedure - adopted operating policy
 
 Prepared 2 December 2026. Current application behaviour is distinguished from proposed operator practices. Proposed periods below need owner approval and any required legal adjustment; no new purge job or background service has been installed. None of these proposed periods is represented as a statutory retention rule.
 

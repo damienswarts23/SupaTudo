@@ -1,4 +1,6 @@
-# Security incident response - proposed operating process
+Owner adoption: authorized 2 December 2026. Procedures are operator-maintained; no automatic purge, notification or backup service is claimed.
+
+# Security incident response - adopted operating process
 
 Owner/operator: Damien Swarts. Public contact: supatudo.app@gmail.com. Prepared 2 December 2026 for adoption before public launch. Information Officer registration/applicability is pending regulator clarification; this document does not claim that registration exists. No incident is asserted by preparing this process.
 

@@ -4,6 +4,7 @@ import "../landing.css";
 const signIn = "/?auth=signin";
 
 export default function Landing() {
+  const publicRelease = import.meta.env.VITE_SUPABASE_ENVIRONMENT === "production";
   return (
     <div className="landing">
       <a className="landing-skip" href="#introduction">Skip to content</a>
@@ -21,8 +22,8 @@ export default function Landing() {
         <section className="landing-intro landing-width" aria-labelledby="landing-title">
           <h1 id="landing-title">A little progress<br />every day.</h1>
           <p className="landing-description">Plan your day. Find your focus.<br className="landing-mobile-break" /> Make time for yourself.</p>
-          <a className="landing-cta" href={signIn}>Sign in to your workspace</a>
-          <p className="landing-access">Currently open to existing accounts.</p>
+          <a className="landing-cta" href={publicRelease ? "/?auth=register" : signIn}>{publicRelease ? "Create your workspace" : "Sign in to your workspace"}</a>
+          <p className="landing-access">{publicRelease ? "Create an account or sign in." : "Currently open to existing accounts."}</p>
         </section>
 
         <figure className="landing-opening-photo landing-width">

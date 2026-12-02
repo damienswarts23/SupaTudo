@@ -10,6 +10,6 @@ export function validatePublicRelease(env) {
 }
 
 export function validatePublicAuth(settings) {
-  if (settings.mailer_autoconfirm !== false || settings.external?.email !== true || settings.external?.google !== true)
-    throw new Error("Public release must preserve email verification and the working email/Google providers.");
+  if (settings.mailer_autoconfirm !== false || settings.external?.email !== true)
+    throw new Error("Public release must preserve email verification and email authentication.");
 }

@@ -28,10 +28,10 @@ it("allows main production builds only after explicit legal and release closeout
   expect(run({ ...approved, VERCEL_GIT_COMMIT_REF: "other" })).toBe(0);
 });
 
-it("keeps production Git deployment blocked and routes builds through the environment guards", () => {
+it("deploys production only from main and routes builds through the environment guards", () => {
   const config = JSON.parse(readFileSync("vercel.json", "utf8"));
-  expect(config.git.deploymentEnabled.main).toBe(false);
-  expect(config.git.deploymentEnabled.preview).toBe(true);
+  expect(config.git.deploymentEnabled.main).toBe(true);
+  expect(config.git.deploymentEnabled.preview).toBe(false);
   expect(config.buildCommand).toBe("npm run build:vercel");
   expect(config.outputDirectory).toBe("dist");
   expect(config.ignoreCommand).toBe("node scripts/ignore-unapproved-build.mjs");

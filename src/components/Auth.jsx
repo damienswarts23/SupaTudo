@@ -5,7 +5,7 @@ import LegalLinks from "./LegalLinks";
 import Brand from "./Brand";
 const redirect = (mode) => `${window.location.origin}/?auth=${mode}`;
 export default function Auth({ recovery = false, onRecovered }) {
-  const [mode, setMode] = useState(recovery ? "reset" : "login");
+  const [mode, setMode] = useState(recovery ? "reset" : new URLSearchParams(window.location.search).get("auth") === "register" ? "register" : "login");
   const [confirmationEmail, setConfirmationEmail] = useState("");
   const [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -157,7 +157,7 @@ export default function Auth({ recovery = false, onRecovered }) {
                     }[mode]}
               </button>
             </form>
-            {["login", "register"].includes(mode) && (
+            {import.meta.env.VITE_SUPABASE_ENVIRONMENT !== "production" && ["login", "register"].includes(mode) && (
               <button
                 className="secondary google-signin"
                 disabled={busy}
