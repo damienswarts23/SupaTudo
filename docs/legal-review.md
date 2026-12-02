@@ -11,3 +11,7 @@ The owner has adopted the reasonable retention, backup and incident procedures. 
 This is a preliminary, proportionate legal assessment, not a finding of compliance. The applicability of the section 18(4)(b) exception, natural-person private-body status and the section 72 transfer basis remain to be established before public signup. The residential address remains private. Google branding and optional operational refinements are not independent release blockers.
 
 Sources: [POPIA sections 1, 6, 18(4), 19, 55 and 72](https://www.justice.gov.za/legislation/acts/2013-004.pdf); [PAIA definition](https://justice.gov.za/legislation/acts/2000-002.pdf); [Regulator PAIA guide](https://inforegulator.org.za/wp-content/uploads/2020/07/PAIA-Guide-English_20210905.pdf).
+
+## Deployment scope
+
+The owner has repeatedly authorized ordinary public website deployment at R0. Build automation no longer requires an attestation of legal compliance; legal obligations are independent of Vercel deployment. This does not establish a statutory exemption or authorize a false compliance statement. The public site can be made available while the existing backend signup setting stays closed; the owner must assess the remaining personal-data disclosure and transfer questions before opening registration. No residential address is published.

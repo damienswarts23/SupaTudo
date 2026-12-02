@@ -1,5 +1,5 @@
 export function validatePublicRelease(env) {
-  for (const key of ["SUPATUDO_PUBLIC_RELEASE_APPROVED", "SUPATUDO_LEGAL_REVIEW_APPROVED", "SUPATUDO_DATA_REVIEW_APPROVED"])
+  for (const key of ["SUPATUDO_PUBLIC_RELEASE_APPROVED", "SUPATUDO_DATA_REVIEW_APPROVED"])
     if (env[key] !== "true") throw new Error("Public release remains blocked: " + key);
   if (env.SUPATUDO_PUBLIC_ORIGIN !== "https://supatudo.vercel.app")
     throw new Error("Public release must use the verified permanent SupaTudo origin.");

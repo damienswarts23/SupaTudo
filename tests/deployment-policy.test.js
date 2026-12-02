@@ -14,17 +14,18 @@ it("skips automatic builds from unapproved branches and production environments"
   ]) expect(run(overrides)).toBe(0);
 });
 
-it("allows main production builds only after explicit legal and release closeout", () => {
+it("allows main production builds after owner release and data approval", () => {
   const approved = {
     ...process.env, VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main",
     VERCEL_PROJECT_ID: "prj_eGNZkyWLsSKtvl6KuVHqAepOQ2G8",
     SUPATUDO_PUBLIC_ORIGIN: "https://supatudo.vercel.app",
-    SUPATUDO_PUBLIC_RELEASE_APPROVED: "true", SUPATUDO_LEGAL_REVIEW_APPROVED: "true",
+    SUPATUDO_PUBLIC_RELEASE_APPROVED: "true",
     SUPATUDO_DATA_REVIEW_APPROVED: "true",
   };
   const run = (env) => spawnSync(process.execPath, ["scripts/ignore-unapproved-build.mjs"], { env }).status;
   expect(run(approved)).toBe(1);
-  expect(run({ ...approved, SUPATUDO_LEGAL_REVIEW_APPROVED: "false" })).toBe(0);
+  expect(run({ ...approved, SUPATUDO_PUBLIC_RELEASE_APPROVED: "false" })).toBe(0);
+  expect(run({ ...approved, SUPATUDO_LEGAL_REVIEW_APPROVED: "false" })).toBe(1);
   expect(run({ ...approved, VERCEL_GIT_COMMIT_REF: "other" })).toBe(0);
 });
 
