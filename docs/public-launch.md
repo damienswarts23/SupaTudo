@@ -1,0 +1,40 @@
+# Public launch closeout
+
+Status: prepared, not publicly released. The owner requested a real account-backed production application and withdrew the demo request. No demo code or separate project was created. The permanent URL https://supatudo.vercel.app belongs to the existing project but remains behind Vercel authentication until legal release closeout. The personal account and all records remain intact.
+
+## Independent findings
+
+- Reusing the existing approximately 12 MB Ireland backend avoids the unavailable free-project slot. No database reset/copy or new migration is needed; RLS/ownership and the full application are retained.
+- The owner approved cleanup of the two known test accounts. Exactly those accounts and their 30 fixture rows (16 + 14) were deleted using the guarded endpoint. Personal/unrelated data hashes and six RLS flags matched before/after. Only the personal account remains. Reuse of the controlled aliases for later disposable checks is authorized, but not while signup must remain closed.
+- Gmail custom SMTP is configured, with actual recovery delivery previously verified. Current positive hosted Auth cap: 30 emails/hour; resend: one minute. The prepared 10/hour target has NOT been applied: config push does not manage this field. Google's personal Gmail limit is generally 500 messages/day, with possible temporary blocks. An hourly cap is not a guarantee against that daily quota or provider filtering. The recommended 10/hour cap would allow at most 240 Auth messages/day before other limits, leaving headroom under the nominal Gmail quota. It must be saved in the Supabase dashboard and verified before being described as active. Monitor deliveries/quota and keep the dedicated sender free of other bulk use. Do not claim unlimited registration or delivery.
+- Supabase supplies Auth endpoint/IP rate limits. Keep anonymous sign-in off, password minimum 12, verification on, secure changes and RLS on. Low mail limits can still be exhausted by abuse; if this occurs close signup, investigate and consider a free CAPTCHA with its own privacy/CSP review. CAPTCHA is not currently configured or claimed as tested; enabling it without frontend support would break authentication.
+- Supabase Free includes finite database/egress/user quotas, may pause after a week of low activity, and does not supply automatic downloadable daily backups/PITR. No uptime or recovery guarantee is promised. Do not use artificial traffic or alter another project to evade Free limits.
+- Free backup path: PostgreSQL/Supabase CLI logical exports stored encrypted on an owner-controlled local device/offline media, with a tested restore in an isolated local database. Include the required Auth data, application schema/records, roles/grants/RPCs and a separate secure provider/configuration record. Browser data export alone is NOT an account/database backup. The standard Supabase dump command currently fails because Docker/Podman is absent. Official checksum-verified portable PostgreSQL tools were obtained outside Git to attempt a native alternative; the native alternative now has a verified encrypted Auth/public logical restore; this is not a guarantee of full platform/off-device recovery. A Windows CurrentUser-encrypted personal-only application snapshot was made before test cleanup. A separate encrypted Auth/public logical archive and role/restore manifest were subsequently produced with portable tools and restored in an isolated in-memory database; 25 stable-table counts/hashes and restored RLS isolation matched. Live session/recovery/challenge records are omitted. Provider secrets/global configuration and off-device recovery remain outside this verified scope. This can be prepared with free tooling; no paid backup is required.
+- Supabase is hosted in Ireland; Vercel and Gmail can process outside South Africa. The current Vercel DPA expressly describes Pro/Enterprise coverage; do not claim a Hobby-specific processor agreement or zero infrastructure logging. Review actual roles/safeguards for static hosting and callback/security metadata. App tasks/reflections go directly to Supabase, not to a Vercel application server. Optional analytics/Speed Insights/tracking SDKs are absent; platform security processing still exists.
+
+## Consolidated owner/legal/account decisions
+
+1. Supply an authorized non-residential service/contact address for the responsible party, or specific applicable regulator/qualified guidance supporting a different disclosure. Confirm applicable Information Officer/PAIA responsibilities and the final privacy retention/transfer practices. Country and support email alone have not been treated as satisfying POPIA section 18. The residential address stays private. Free status is not asserted to be an exemption.
+2. Test cleanup approval is resolved and the exact cleanup is complete. Reusing the same aliases for final disposable registration/recovery/deletion is authorized. New verification/recovery emails will still require the owner's confirmation in the initiating browser after legal/OAuth closeout; no links/passwords/tokens should be shared.
+3. In the existing Google Cloud OAuth project, confirm Audience is External and In production (not test-user-only); provide the current branding/review status. Keep the provider callback https://xoyavflmiqfdclqbrxox.supabase.co/auth/v1/callback. Use the permanent homepage, /privacy/ and /terms/ in branding. Complete any Google-required domain/branding review. No secret is requested. Public legally complete pages may be needed before Google can finish review; registration can stay closed during that step.
+
+## Source references reviewed 2 December 2026
+
+- [POPIA](https://www.justice.gov.za/legislation/acts/2013-004.pdf), especially sections 14, 18, 19, 55 and 72; [Information Regulator](https://inforegulator.org.za/contact-us/).
+- [Supabase Free pricing](https://supabase.com/pricing), [Free backups](https://supabase.com/kb/faqs/platform/free-plan-backups), [backup guidance](https://supabase.com/docs/guides/platform/backups), [project pausing](https://supabase.com/docs/guides/platform/free-project-pausing), [production checklist](https://supabase.com/docs/guides/deployment/going-into-prod).
+- [Gmail sending limits](https://support.google.com/mail/answer/22839?hl=en).
+- [Google brand verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification).
+- [Vercel DPA](https://vercel.com/legal/dpa), [Vercel privacy notice](https://vercel.com/legal/privacy-notice).
+
+These findings are not a legal compliance certification or permission to publish missing/invented facts. Production configuration is prepared but inactive; no public registration test is claimed while the release gate remains closed.
+
+One additional dashboard-only action: in SupaTudo-Staging Authentication rate limits, save the email-sending cap as 10/hour if adopting the reviewed conservative limit. The current authenticated CLI can inspect this field but does not manage it via config push; do not send a privileged API token through chat as a workaround.
+
+## Prepared operating documents
+
+- [PAIA manual draft](privacy/paia-manual-draft.md): app-specific records/access procedure; address, Information Officer status and applicable particulars remain incomplete.
+- [Retention and erasure procedure](privacy/retention-procedure.md): distinguishes actual behaviour from proposed 30-day backup and 12-month correspondence review periods; owner approval/operational adoption is required.
+- [Incident-response process](privacy/incident-response.md): containment, evidence, current Regulator portal and notification assessment; not a claim that an incident occurred.
+- [International processing](privacy/international-processing.md): verified provider facts, processing flow and outstanding transfer/legal determinations.
+
+The owner is seeking Regulator clarification on address/Information Officer requirements. No residential address, registration number or legal exemption has been fabricated. Approval of proposed operating periods and final public legal wording remains outstanding.

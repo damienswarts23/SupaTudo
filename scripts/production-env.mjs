@@ -1,15 +1,17 @@
 import { isVercelMetadata } from "./vercel-metadata.mjs";
 
-// Public identifiers, deliberately blocked from production builds.
-const nonProductionRefs = new Set([
-  "gnfqjzysgsvhphslzdur", // Original project: never modify or deploy against it.
-  "xoyavflmiqfdclqbrxox", // SupaTudo-Staging.
-]);
+// The original project is never a release target. Reusing the owner-approved
+// existing backend requires a separate, non-browser opt-in after data review.
+const originalRef = "gnfqjzysgsvhphslzdur";
+const reusableRef = "xoyavflmiqfdclqbrxox";
 
 export function validateProductionEnv(env) {
   const ref = env.SUPATUDO_PRODUCTION_REF;
-  if (!/^[a-z]{20}$/.test(ref || "") || nonProductionRefs.has(ref))
-    throw new Error("Set SUPATUDO_PRODUCTION_REF to the verified NEW production project reference.");
+  if (!/^[a-z]{20}$/.test(ref || "") || ref === originalRef)
+    throw new Error("Set SUPATUDO_PRODUCTION_REF to the verified, authorized production target.");
+  if (ref === reusableRef &&
+      (env.SUPATUDO_REUSE_EXISTING_PROJECT !== "true" || env.SUPATUDO_DATA_REVIEW_APPROVED !== "true"))
+    throw new Error("Reusing the existing backend requires explicit reuse and completed data-review acknowledgements.");
   if (env.VITE_SUPABASE_ENVIRONMENT !== "production")
     throw new Error("The production build requires VITE_SUPABASE_ENVIRONMENT=production.");
   if (env.VITE_SUPABASE_URL !== `https://${ref}.supabase.co`)

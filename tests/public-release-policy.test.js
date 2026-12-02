@@ -1,0 +1,20 @@
+import { expect, it } from "vitest";
+import { validatePublicRelease, validatePublicAuth } from "../scripts/public-release-policy.mjs";
+
+const approved = {
+  SUPATUDO_PUBLIC_RELEASE_APPROVED: "true", SUPATUDO_LEGAL_REVIEW_APPROVED: "true",
+  SUPATUDO_DATA_REVIEW_APPROVED: "true", SUPATUDO_PUBLIC_ORIGIN: "https://supatudo.vercel.app",
+  VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "main",
+  VERCEL_PROJECT_ID: "prj_eGNZkyWLsSKtvl6KuVHqAepOQ2G8",
+};
+it("requires every release acknowledgement, the exact project/origin and main production environment", () => {
+  expect(() => validatePublicRelease(approved)).not.toThrow();
+  for (const key of Object.keys(approved))
+    expect(() => validatePublicRelease({ ...approved, [key]: "unapproved" })).toThrow();
+});
+it("never accepts disabling verification or either working provider", () => {
+  const settings = { mailer_autoconfirm: false, external: { email: true, google: true } };
+  expect(() => validatePublicAuth(settings)).not.toThrow();
+  for (const patch of [{ mailer_autoconfirm: true }, { external: { email: false, google: true } }, { external: { email: true, google: false } }])
+    expect(() => validatePublicAuth({ ...settings, ...patch })).toThrow();
+});

@@ -6,7 +6,7 @@ A free, independent productivity application by Damien Swarts. Plan your day, ma
 
 **[Hosted website — restricted testing](https://supatudo-testing.vercel.app)** · [Repository](https://github.com/damienswarts23/SupaTudo)
 
-The hosted site requires the owner's Vercel authentication and an existing SupaTudo account. Public registration is closed. This is a protected staging deployment, not an unrestricted production release; [legal release requirements](docs/legal-review.md) remain outstanding.
+The hosted site requires the owner's Vercel authentication and an existing SupaTudo account. Public registration is closed. The permanent [supatudo.vercel.app](https://supatudo.vercel.app) address is reserved but also remains protected pending [public-launch closeout](docs/public-launch.md). The existing backend is approved for assessment for production reuse, preserving personal data without requiring another project. This is not yet an unrestricted production release; [legal release requirements](docs/legal-review.md) remain outstanding.
 
 ![SupaTudo landing page](docs/images/landing.webp)
 
@@ -61,7 +61,7 @@ Only public Supabase connection settings belong in browser variables. Never put 
 
 Follow [Supabase setup](docs/staging-setup.md) for the four ordered migrations, verified email/password and Google authentication, exact callback URLs and the deletion function. Migrations are additive: they preserve existing legacy rows without assigning their ownership. Review and back up an existing database before applying them; never reset it or import staging records into production.
 
-The current hosted project uses only SupaTudo-Staging, with new registrations disabled, verification required and RLS enabled. Gmail SMTP supplies low-volume transactional mail. Provider secrets stay in Supabase. Production templates and the empty-target verification query are in `supabase/production/`; these do not create or configure a hosted project automatically.
+The current hosted project uses only SupaTudo-Staging, with new registrations disabled, verification required and RLS enabled. Gmail SMTP supplies low-volume transactional mail. Provider secrets stay in Supabase. The current [production cutover](docs/production-setup.md) reuses this backend in place, preserving personal data; its inactive reference is in `supabase/reuse-production/`. Older fresh-database templates under `supabase/production/` are alternatives, not instructions to empty this database.
 
 ## Checks and deployment
 
@@ -72,7 +72,7 @@ npm audit
 npm run build
 ```
 
-Vercel installs with `npm ci`, runs `npm run build:vercel` and serves `dist`. The deployment guard accepts only an explicitly restricted Preview against the approved staging backend, or a separately configured production backend. A production build against staging fails deliberately. Ordinary `npm run build` is a local check, not public-release authorization.
+Vercel installs with `npm ci`, runs `npm run build:vercel` and serves `dist`. The deployment guard accepts only an explicitly restricted Preview against the approved staging backend, or an explicitly reviewed production backend, including the existing project only after the reuse/data-review opt-ins. Public Vercel builds additionally require completed legal/data/release acknowledgements. A production build against the existing backend fails without the explicit reuse/data-review acknowledgements. Ordinary `npm run build` is a local check, not public-release authorization.
 
 See [deployment instructions](docs/deployment.md) for CLI deployment, the protected stable URL, exact redirects and the approved `preview` branch workflow. Production-branch automatic deployments are disabled; the ignored-build policy also blocks unapproved branches and production environments. GitHub connection status and any remaining account-level setup are recorded in the [release report](docs/verification.md).
 
@@ -102,3 +102,5 @@ SupaTudo's name, identity and application are independently developed. This repo
 Photography by [Yusuf Çelik](https://www.pexels.com/photo/opened-notebook-with-blank-pages-18677608/) and [Karolis Samuolis](https://www.pexels.com/photo/desk-by-window-12020986/), used under the [Pexels Licence](https://www.pexels.com/license/). Images are locally optimized photographs, not AI-generated artwork. [Asset sources, processing and hashes](docs/landing-assets.md).
 
 Privacy and support: [supatudo.app@gmail.com](mailto:supatudo.app@gmail.com).
+
+Privacy operations prepared for approval: [PAIA draft](docs/privacy/paia-manual-draft.md), [retention](docs/privacy/retention-procedure.md), [incident response](docs/privacy/incident-response.md) and [international processing](docs/privacy/international-processing.md). These drafts do not resolve the outstanding address/Information Officer guidance or make the protected site a public release.

@@ -1,0 +1,19 @@
+# Inactive cutover reference for the SAME existing backend. Never reset it.
+# Existing data and all RLS/ownership policies must be preserved.
+project_id = "SupaTudo"
+[auth]
+site_url = "https://supatudo.vercel.app"
+additional_redirect_urls = ["https://supatudo.vercel.app/?auth=verify", "https://supatudo.vercel.app/?auth=reset", "https://supatudo.vercel.app/?auth=callback"]
+# Keep false until legal, email/abuse, Google and backup closeout. Changing this
+# file does not configure the hosted project or authorize opening registration.
+enable_signup = false
+minimum_password_length = 12
+[auth.rate_limit]
+email_sent = 10
+[auth.email]
+enabled = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+[functions.delete-account]
+verify_jwt = true
