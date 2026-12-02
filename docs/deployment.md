@@ -31,3 +31,5 @@ GitHub Actions runs tests, lint, audit and a local build with no deployment toke
 ## Public-release gate
 
 Do not remove protection, open registration, enable production auto-deployment, change noindex or claim a public launch until docs/legal-review.md is resolved and the owner separately approves release. Future production must use a verified empty separate backend and migrations only; never copy staging users or records. Free capacity is currently full, so no new project is created or other project paused/deleted. See production-setup.md and verification.md.
+
+Official configuration references: [Vercel Git branch policy](https://vercel.com/docs/project-configuration/git-configuration), [CLI aliases](https://vercel.com/docs/cli/alias), and [toolbar controls](https://vercel.com/docs/vercel-toolbar/managing-toolbar).

@@ -14,7 +14,15 @@
 
 ## Hosted update
 
-Stable protected testing URL: https://supatudo-testing.vercel.app. Deployment ID, source commit and final hosted smoke-test outcomes will be recorded after the authorized update. All Deployments protection, closed registration, email verification and RLS must remain unchanged. The application target remains Preview, not Production. No public release is authorized.
+Stable protected testing URL: https://supatudo-testing.vercel.app.
+
+Deployed application commit: 0f29eb775b3540de5696a30ac3eb7891740f5456. Immutable Preview: https://supatudo-testing-293wfrb6l-damienswarts24.vercel.app. Deployment ID: dpl_AwtTfTBPrDU1ww8eNnbwuAQroxnM. Vercel reported READY with a Preview target.
+
+Hosted owner-authenticated checks passed for 27 app/legal/brand/image/private paths, plus the legal stylesheet. Deployed JavaScript and CSS match the local build byte-for-byte. Security headers and noindex are present; private local paths return 404. Anonymous stable/immutable app, legal and asset requests are protected. Exact stable deletion CORS succeeds; anonymous deletion returns 401. All Deployments protection and Node 24 were independently reconfirmed. Vercel's injected Preview toolbar was disabled for this project only, preserving the approved design/CSP.
+
+GitHub Actions Checks passed on the application commit: https://github.com/damienswarts23/SupaTudo/actions/runs/46954684993. All Deployments protection, closed registration, email verification and RLS must remain unchanged. The application target remains Preview, not Production. No public release is authorized.
+
+Browser verification rendered the actual deployed responses fetched through the owner-authenticated Vercel CLI in isolated Chromium at 1440/768/390/320 pixels. This transport avoids copying protection bypass credentials into the browser; anonymous edge requests were tested separately. Images, no overflow/errors, sign-in navigation, direct refresh and legal pages passed. Live staging email sign-in, workspace session persistence after refresh, Focus/Review dialogs and logout passed without saving tasks/reflections or deleting data. Full personal Google completion on the new stable alias was not repeated; the previous protected origin was confirmed by the owner, and exact new callbacks are configured.
 
 GitHub integration connection was attempted using the existing authenticated Vercel session; Vercel refused repository access. Safe automatic-deployment policy is prepared: only the approved preview branch may build, main/production and other branches are skipped. The owner may need to grant the existing Vercel GitHub app access to this one repository. CLI deployment remains available without that app permission.
 

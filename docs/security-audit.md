@@ -4,7 +4,7 @@ Reviewed 2 December 2026. Scope: the existing SupaTudo repository, all reachable
 
 ## Credentials
 
-Gitleaks 8.30.1 scanned nine reachable historical commits and the current tree including ignored root/Vercel environments. Historical findings: two Supabase publishable keys in old .env and src/.env revisions, classified from actual contents. No service-role key or privileged credential was identified. History was not rewritten: public connection keys are not private secrets.
+Gitleaks 8.30.1 scanned all reachable historical commits through the application release commit and the current tree including ignored root/Vercel environments. Historical findings: two Supabase publishable keys in old .env and src/.env revisions, classified from actual contents. No service-role key or privileged credential was identified. History was not rewritten: public connection keys are not private secrets.
 
 The seven local-only findings were expected ignored values: public connection keys, two rotated dedicated test passwords and platform OIDC state. These files remain excluded from Git and deployment. Exact-value checks against 157 historical blobs, release-source candidates and the browser bundle found no current private test password or local token. No real staging test email is included in release source. Test fixtures use fictional identities and deliberately nonfunctional values.
 
