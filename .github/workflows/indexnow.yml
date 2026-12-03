@@ -1,0 +1,45 @@
+name: Submit SupaTudo to IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supatudo-indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && (github.event.deployment.production_environment == true || github.event.deployment.environment == 'Production') && (github.event.deployment.ref == 'main' || github.event.deployment.ref == 'refs/heads/main')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      INDEXNOW_KEY: ebbd471ed0484dd086c21d59df105918
+      SITE: https://supatudo.vercel.app
+    steps:
+      - name: Confirm public production key and homepage
+        run: |
+          set -euo pipefail
+          actual="$(curl --fail --silent --show-error --max-time 20 "$SITE/$INDEXNOW_KEY.txt")"
+          if [ "$actual" != "$INDEXNOW_KEY" ]; then
+            echo "::error::Production verification key is not live."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 --dump-header /tmp/site-headers --output /tmp/site-html "$SITE/"
+          if grep -qiE '^x-robots-tag:.*noindex' /tmp/site-headers || ! grep -Fq 'href="https://supatudo.vercel.app/"' /tmp/site-html; then
+            echo "::error::Production homepage is not ready for indexing."
+            exit 1
+          fi
+      - name: Submit public homepage to IndexNow
+        run: |
+          set -euo pipefail
+          payload="$(jq -n --arg key "$INDEXNOW_KEY" --arg site "$SITE" '{host: "supatudo.vercel.app", key: $key, keyLocation: ($site + "/" + $key + ".txt"), urlList: [($site + "/")]}')"
+          status="$(curl --silent --show-error --max-time 25 --output /tmp/indexnow-response --write-out '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data "$payload" https://api.indexnow.org/indexnow)"
+          case "$status" in
+            200) echo "IndexNow accepted the homepage URL." ;;
+            202) echo "IndexNow received the homepage URL; key validation pending." ;;
+            *) echo "::error::IndexNow returned HTTP $status"; exit 1 ;;
+          esac
