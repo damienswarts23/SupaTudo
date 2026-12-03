@@ -79,7 +79,7 @@ export default function Landing() {
           <a href="/terms/">Terms</a>
           <a href="/licenses/">Licences</a>
         </nav>
-        <p>© {new Date().getFullYear()} SupaTudo</p>
+        <p>© {new Date().getFullYear()} SupaTudo<br />Developed by <a href="https://damien-swarts.pages.dev/">Damien Swarts</a></p>
       </footer>
     </div>
   );

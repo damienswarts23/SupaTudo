@@ -2,7 +2,7 @@
 
 # SupaTudo
 
-A free, independent productivity application by Damien Swarts. Plan your day, make time for focused work and reflect on what mattered.
+A free, independent productivity application by [Damien Swarts](https://damien-swarts.pages.dev/). Plan your day, make time for focused work and reflect on what mattered.
 
 **[Hosted website — restricted testing](https://supatudo-testing.vercel.app)** · [Repository](https://github.com/damienswarts23/SupaTudo)
 
